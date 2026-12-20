@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="vGeorgezv 的个人小网页：把想法做成能用的小东西。" />
+    <link rel="icon" href="data:," />
+    <title>vGeorgezv 个人小网页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;900&family=IBM+Plex+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      button, a { -webkit-tap-highlight-color: transparent; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf1f2;
+        --bg-dot: #cfdadd;
+        --surface: #fbfcfc;
+        --ink: #13222e;
+        --ink-soft: #4a5d6a;
+        --line: #c3d0d5;
+        --accent: #d94f1e;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbe9e1;
+        --teal: #0d6e66;
+        --teal-soft: #e0efec;
+        --shadow: 0 24px 60px rgba(19, 34, 46, 0.12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0c141b;
+          --bg-dot: #1d2c37;
+          --surface: #12202b;
+          --ink: #eef4f6;
+          --ink-soft: #a7bac4;
+          --line: #2a3d4b;
+          --accent: #ff7a45;
+          --accent-ink: #1c0f08;
+          --accent-soft: #332016;
+          --teal: #4cc2b4;
+          --teal-soft: #14302d;
+          --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--bg-dot) 1.1px, transparent 1.2px);
+        background-size: 22px 22px;
+        color: var(--ink);
+        font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        line-height: 1.7;
+      }
+
+      .page {
+        width: min(880px, 100% - 32px);
+        margin: 0 auto;
+        padding: clamp(28px, 6vw, 64px) 0 40px;
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        padding: clamp(32px, 7vw, 64px) clamp(24px, 6vw, 60px) clamp(28px, 5vw, 48px);
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 6px;
+        background: linear-gradient(90deg, var(--accent) 0 34%, var(--teal) 34% 67%, var(--ink) 67% 100%);
+      }
+      .hello {
+        margin: 0;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 600;
+        font-size: clamp(22px, 4.5vw, 30px);
+        letter-spacing: 0.02em;
+      }
+      .name {
+        margin: 2px 0 0;
+        font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-weight: 600;
+        font-size: clamp(44px, 11vw, 92px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        overflow-wrap: anywhere;
+      }
+      .name .dot { color: var(--accent); margin-left: -0.22em; }
+
+      .runway {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin: clamp(22px, 4vw, 34px) 0;
+        color: var(--accent);
+      }
+      .runway .dashes {
+        flex: 1;
+        height: 0;
+        border-top: 3px dashed var(--line);
+      }
+      .runway svg { flex: none; }
+
+      .tagline {
+        margin: 0;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: clamp(28px, 6.4vw, 46px);
+        line-height: 1.35;
+      }
+      .tagline mark {
+        background: linear-gradient(transparent 62%, var(--accent-soft) 62%);
+        color: inherit;
+        padding: 0 2px;
+      }
+      .intro {
+        margin: 18px 0 0;
+        max-width: 34em;
+        font-size: clamp(16px, 2.6vw, 18px);
+        color: var(--ink-soft);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn:focus-visible, .download:focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+      .btn-primary {
+        background: var(--ink);
+        color: var(--surface);
+        border: 1px solid var(--ink);
+      }
+      .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn-ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+      .btn svg { flex: none; }
+
+      /* ---------- Sections ---------- */
+      section { margin-top: clamp(40px, 7vw, 64px); }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        margin-bottom: 8px;
+      }
+      .section-no {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      h2 {
+        margin: 0;
+        font-family: "Noto Serif SC", "Songti SC", serif;
+        font-weight: 900;
+        font-size: clamp(24px, 5vw, 34px);
+        line-height: 1.3;
+      }
+      .section-rule {
+        flex: 1;
+        border-top: 1px solid var(--line);
+        transform: translateY(-6px);
+      }
+
+      .doing { list-style: none; margin: 0; padding: 0; }
+      .doing li {
+        display: flex;
+        align-items: baseline;
+        gap: clamp(16px, 4vw, 32px);
+        padding: 22px 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      .doing .no {
+        flex: none;
+        min-width: 3em;
+        white-space: nowrap;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--teal);
+      }
+      .doing p {
+        margin: 0;
+        font-size: clamp(18px, 3.6vw, 23px);
+        font-weight: 500;
+        line-height: 1.55;
+      }
+
+      .next { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+      .next li {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 18px 20px;
+        font-size: clamp(17px, 3.4vw, 20px);
+        font-weight: 500;
+      }
+      .box {
+        flex: none;
+        width: 22px;
+        height: 22px;
+        border: 2px solid var(--ink-soft);
+        border-radius: 6px;
+      }
+      .next li.current { border-color: var(--teal); background: var(--teal-soft); }
+      .next li.current .box {
+        border-color: var(--teal);
+        background: var(--teal);
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+      .next .label { flex: 1; }
+      .pill {
+        flex: none;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--teal);
+        border: 1px solid var(--teal);
+        border-radius: 999px;
+        padding: 2px 12px;
+        line-height: 1.6;
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: clamp(44px, 8vw, 72px);
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 20px;
+        color: var(--ink-soft);
+        font-size: 15px;
+      }
+      footer p { margin: 0; flex: 1 1 auto; }
+      .download {
+        min-height: 44px;
+        padding: 8px 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink-soft);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .download:hover { color: var(--teal); border-color: var(--teal); }
+      .download-note { flex-basis: 100%; font-size: 13px; min-height: 1.4em; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="hello">你好，我是</p>
+        <h1 class="name">vGeorgezv<span class="dot">.</span></h1>
+
+        <div class="runway" aria-hidden="true">
+          <span class="dashes"></span>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.5 15.5v-2l-8.5-5V3.2a1.2 1.2 0 0 0-2.4 0v5.3l-8.5 5v2l8.5-2.6v5l-2.3 1.7v1.5l3.5-1 3.5 1v-1.5L13 17.9v-5l8.5 2.6Z" transform="rotate(45 12 12)"/>
+          </svg>
+          <span class="dashes"></span>
+        </div>
+
+        <p class="tagline">把想法做成<mark>能用的小东西</mark>。</p>
+        <p class="intro">欢迎来到我的 GitHub 主页。这里会慢慢放上我做的小项目和收藏的好东西。</p>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/vGeorgezv" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+            </svg>
+            github.com/vGeorgezv
+          </a>
+          <a class="btn btn-ghost" href="#next">看看接下来要做的事</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="doing-title">
+        <div class="section-head">
+          <span class="section-no">01</span>
+          <h2 id="doing-title">我在做什么</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="doing">
+          <li><span class="no">/ 01</span><p>探索各种好用的工具和新技术</p></li>
+          <li><span class="no">/ 02</span><p>把想法做成能用的小东西</p></li>
+          <li><span class="no">/ 03</span><p>收藏值得留下的资源，整理成清单</p></li>
+        </ul>
+      </section>
+
+      <section id="next" aria-labelledby="next-title">
+        <div class="section-head">
+          <span class="section-no">02</span>
+          <h2 id="next-title">接下来要做的事</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="next">
+          <li><span class="box" aria-hidden="true"></span><span class="label">第一个小项目</span></li>
+          <li><span class="box" aria-hidden="true"></span><span class="label">收藏清单仓库</span></li>
+          <li class="current">
+            <span class="box" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M2 6.5 4.8 9 10 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="label">个人小网页</span>
+            <span class="pill">就是这一页</span>
+          </li>
+        </ul>
+      </section>
+
+      <footer>
+        <p>这个主页由我的 AI 助手 Juno 帮忙维护 ✈️</p>
+        <button class="download" id="download" type="button">下载这一页的 HTML</button>
+        <p class="download-note" id="download-note" role="status"></p>
+      </footer>
+    </main>
+
+    <script>
+      document.getElementById("download").addEventListener("click", function () {
+        var note = document.getElementById("download-note");
+        try {
+          var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+          var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          note.textContent = "已下载 index.html，可以直接放进 GitHub 仓库。";
+        } catch (e) {
+          note.textContent = "这个浏览器里没法直接下载，换个浏览器再试试。";
+        }
+      });
+    </script>
+  </body>
+</html>
